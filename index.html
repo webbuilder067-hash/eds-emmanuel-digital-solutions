@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071B49">
+  <meta name="description" content="EDS Emmanuel Digital Solutions delivers website development, creative services, digital education and innovative business solutions.">
+  <title>EDS Emmanuel Digital Solutions | Building Digital Solutions</title>
+
+  <style>
+    :root {
+      --navy: #071B49;
+      --gold: #D9A72E;
+      --white: #FFFFFF;
+      --light: #F5F7FB;
+      --text: #26344D;
+      --muted: #66738A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: white;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+    }
+
+    .nav-links a {
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .menu-btn {
+      display: none;
+      color: white;
+      background: transparent;
+      border: 1px solid #52617D;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 25%, rgba(217,167,46,.18), transparent 27%),
+        linear-gradient(135deg, #071B49, #102B60);
+      color: white;
+      padding: 110px 0 105px;
+      overflow: hidden;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.13;
+      margin-bottom: 23px;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero p {
+      max-width: 650px;
+      color: #DCE5F6;
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover { background: #E8BC50; }
+
+    .btn-outline {
+      border: 1px solid white;
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    section { padding: 85px 0; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .gold-line {
+      width: 55px;
+      height: 4px;
+      background: var(--gold);
+      margin: 17px auto;
+      border-radius: 5px;
+    }
+
+    .about { background: var(--light); }
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 28px 24px;
+      border: 1px solid #E6EAF1;
+      border-radius: 10px;
+      background: white;
+      transition: .25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(7,27,73,.08);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #FFF7E5;
+      color: var(--navy);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .service-card a {
+      color: #987017;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .academy {
+      background: var(--navy);
+      color: white;
+    }
+
+    .academy-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .academy h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .academy p {
+      color: #DCE5F6;
+      max-width: 650px;
+    }
+
+    .academy .eyebrow { margin-bottom: 12px; }
+
+    .academy-action { flex-shrink: 0; }
+
+    .values {
+      background: var(--light);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      text-align: center;
+    }
+
+    .value {
+      padding: 23px 12px;
+      background: white;
+      border-radius: 8px;
+      color: var(--navy);
+      font-weight: 700;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-box {
+      background: var(--light);
+      padding: 42px 20px;
+      border-radius: 12px;
+    }
+
+    .contact-box h2 {
+      color: var(--navy);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #041333;
+      color: #DCE5F6;
+      padding: 38px 0 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-bottom: 28px;
+    }
+
+    footer h3 {
+      color: white;
+      margin-bottom: 9px;
+    }
+
+    footer p {
+      color: #AEBBD2;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #DCE5F6;
+      font-size: 13px;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #263653;
+      font-size: 12px;
+      color: #AEBBD2;
+    }
+
+    @media (max-width: 800px) {
+      .menu-btn { display: block; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 5%;
+        gap: 17px;
+      }
+
+      .nav-links.show { display: flex; }
+
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .academy-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .hero { padding: 85px 0; }
+
+      .hero p { font-size: 15px; }
+
+      section { padding: 65px 0; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .footer-content { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="brand">EDS<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+      aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Our Divisions</a>
+      <a href="#academy">Academy</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Welcome to EDS</div>
+
+        <h1>
+          Building Digital Solutions.
+          <span>Creating Opportunities.</span>
+        </h1>
+
+        <p>
+          We combine technology, creativity and education to help
+          businesses, entrepreneurs and individuals move forward
+          in the digital world.
+        </p>
+
+        <div class="buttons">
+          <a href="#services" class="btn btn-gold">Explore Our Services</a>
+          <a href="#contact" class="btn btn-outline">Connect With EDS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Who We Are</div>
+        <h2>About EDS Emmanuel Digital Solutions</h2>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="about-content">
+        <p>
+          EDS Emmanuel Digital Solutions is a technology and creative
+          solutions brand committed to building practical digital
+          solutions and creating opportunities through innovation.
+        </p>
+
+        <p>
+          Our focus is to empower businesses, entrepreneurs and
+          individuals through digital services, creative production,
+          education and useful digital resources.
+        </p>
+
+        <p>
+          We believe that technology should solve problems, improve
+          opportunities and make meaningful progress possible.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">What We Do</div>
+        <h2>Our Five Business Divisions</h2>
+        <div class="gold-line"></div>
+        <p>
+          Different areas of expertise, working under one company
+          vision.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card">
+          <div class="service-icon">🌐</div>
+          <h3>EDS Digital Solutions</h3>
+          <p>
+            Website development, business websites, online
+            registration systems and digital business solutions.
+          </p>
+          <a href="#contact">Discuss a project →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>EDS Creative Studio</h3>
+          <p>
+            Graphic design, brand identity, promotional videos
+            and creative digital content.
+          </p>
+          <a href="#contact">Discuss a project →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🎓</div>
+          <h3>EDS Academy</h3>
+          <p>
+            Practical digital skills training, website development,
+            creative tools and digital entrepreneurship.
+          </p>
+          <a href="https://eds-academy-registration11-ohmu.vercel.app"
+             target="_blank" rel="noopener noreferrer">
+            Visit Academy →
+          </a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">💻</div>
+          <h3>EDS Digital Products</h3>
+          <p>
+            Digital templates, educational resources, guides
+            and practical learning materials.
+          </p>
+          <a href="#contact">Learn more →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">📈</div>
+          <h3>EDS Capital &amp; Investments</h3>
+          <p>
+            A long-term business development initiative focused
+            on financial discipline, productive assets and
+            responsible investment opportunities.
+          </p>
+          <a href="#contact">Learn more →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="academy" id="academy">
+    <div class="container academy-content">
+      <div>
+        <div class="eyebrow">Learn. Build. Grow.</div>
+        <h2>Develop Practical Digital Skills With EDS Academy</h2>
+        <p>
+          Build your knowledge, develop valuable digital skills
+          and prepare to create opportunities in today's
+          technology-driven world.
+        </p>
+      </div>
+
+      <div class="academy-action">
+        <a class="btn btn-gold"
+          href="https://eds-academy-registration11-ohmu.vercel.app"
+          target="_blank" rel="noopener noreferrer">
+          Explore EDS Academy →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">Our Foundation</div>
+        <h2>What Drives Us</h2>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value">Innovation</div>
+        <div class="value">Integrity</div>
+        <div class="value">Excellence</div>
+        <div class="value">Creativity</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="eyebrow">Let's Connect</div>
+        <h2>Have a Project in Mind?</h2>
+        <p>
+          Whether you need a digital solution, creative service
+          or information about our training programmes,
+          we'd love to hear from you.
+        </p>
+
+        <a class="btn btn-gold"
+          href="https://www.facebook.com/profile.php?id=61598052066215"
+          target="_blank" rel="noopener noreferrer">
+          Contact EDS on Facebook →
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <h3>EDS Emmanuel Digital Solutions</h3>
+        <p>Building Digital Solutions. Creating Opportunities.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#academy">Academy</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> EDS Emmanuel Digital Solutions.
+      All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("show");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("show");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
